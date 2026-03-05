@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>AI Chat</title>
+
+<style>
+
+body{
+  font-family: Arial, sans-serif;
+  margin: 24px;
+}
+
+/* Header */
+
+.aiHeader{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:8px;
+}
+
+.aiIcon{
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#6aa8ff,#8fd3ff);
+  box-shadow:0 0 6px rgba(0,120,255,0.5);
+}
+
+.aiTitle{
+  font-weight:600;
+}
+
+/* Meta text */
+
+#meta{
+  margin-bottom:10px;
+  color:#555;
+  font-size:0.95rem;
+}
+
+/* Chat window */
+
+#chatBox{
+  border:1px solid #ccc;
+  border-radius:10px;
+  padding:12px;
+  height:360px;
+  overflow-y:auto;
+  background:#fafafa;
+}
+
+/* Messages */
+
+.msg{
+  margin:10px 0;
+  display:flex;
+}
+
+.bot{
+  justify-content:flex-start;
+}
+
+.user{
+  justify-content:flex-end;
+}
+
+.bubble{
+  max-width:75%;
+  padding:10px 12px;
+  border-radius:14px;
+  line-height:1.35;
+}
+
+/* AI bubble slightly blue */
+
+.bot .bubble{
+  background:#fff;
+  border:1px solid #ddd;
+}
+
+/* User bubble */
+
+.user .bubble{
+  background:#e8f0ff;
+  border:1px solid #cfe0ff;
+}
+
+/* Options */
+
+#options{
+  margin-top:14px;
+  display:grid;
+  gap:10px;
+}
+
+.optBtn{
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid #ccc;
+  background:#fff;
+  cursor:pointer;
+  text-align:left;
+}
+
+.optBtn:disabled{
+  opacity:0.6;
+  cursor:not-allowed;
+}
+
+/* AI thinking animation */
+
+#thinking{
+  display:none;
+  margin-top:8px;
+  color:#5a8dee;
+  font-size:0.9rem;
+}
+
+.dot{
+  animation:blink 1.4s infinite;
+}
+
+.dot:nth-child(2){
+  animation-delay:0.2s;
+}
+
+.dot:nth-child(3){
+  animation-delay:0.4s;
+}
+
+@keyframes blink{
+  0%{opacity:0.2}
+  20%{opacity:1}
+  100%{opacity:0.2}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="aiHeader">
+  <div class="aiIcon"></div>
+  <div class="aiTitle">AI Assistant</div>
+</div>
+
+<div id="meta"></div>
+
+<div id="chatBox"></div>
+
+<div id="thinking">
+  AI is generating a response
+  <span class="dot">.</span>
+  <span class="dot">.</span>
+  <span class="dot">.</span>
+</div>
+
+<div id="options"></div>
+
+<script src="group4.js"></script>
+
+</body>
+</html>
